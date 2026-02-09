@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <!-- Left half stops 1.5px before the diagonal -->
+    <clipPath id="leftGap">
+      <polygon points="0,0 70.5,0 54.5,128 0,128"/>
+    </clipPath>
+    <!-- Right half starts 1.5px after the diagonal -->
+    <clipPath id="rightGap">
+      <polygon points="73.5,0 128,0 128,128 57.5,128"/>
+    </clipPath>
+  </defs>
+  <!-- Folder shape - Linux side (orange) -->
+  <g clip-path="url(#leftGap)">
+    <path d="M 14 34 L 14 100 L 114 100 L 114 44 L 58 44 L 50 34 Z" fill="#E95420"/>
+    <path d="M 14 34 L 50 34 L 58 44 L 14 44 Z" fill="#F4723B"/>
+    <text x="26" y="84" font-family="Consolas, 'Courier New', monospace" font-size="38" font-weight="bold" fill="#fff">/</text>
+  </g>
+  <!-- Folder shape - Windows side (blue) -->
+  <g clip-path="url(#rightGap)">
+    <path d="M 14 34 L 14 100 L 114 100 L 114 44 L 58 44 L 50 34 Z" fill="#0078D4"/>
+    <path d="M 14 34 L 50 34 L 58 44 L 14 44 Z" fill="#2B95E0"/>
+    <text x="74" y="84" font-family="Consolas, 'Courier New', monospace" font-size="38" font-weight="bold" fill="#fff">\</text>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+{
+    "name": "wsl-path-lm-tools",
+    "displayName": "WSL Path LM Tools",
+    "description": "Language model tools to convert paths between Linux/WSL and Windows formats",
+    "version": "0.1.0",
+    "publisher": "drwilco",
+    "license": "MIT",
+    "icon": "icons/icon.png",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/docwilco/wsl-path-lm-tools"
+    },
+    "engines": {
+        "vscode": "^1.100.0"
+    },
+    "extensionKind": [
+        "workspace"
+    ],
+    "categories": [
+        "AI",
+        "Chat"
+    ],
+    "keywords": [
+        "wsl",
+        "path",
+        "linux",
+        "windows",
+        "copilot",
+        "language-model",
+        "mcp"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "wsl-path-lm-tools.showStatus",
+                "title": "Show Status",
+                "category": "WSL Path LM Tools"
+            }
+        ],
+        "languageModelTools": [
+            {
+                "name": "linux_path_to_windows",
+                "when": "remoteName == 'wsl'",
+                "tags": [
+                    "path",
+                    "wsl",
+                    "convert"
+                ],
+                "toolReferenceName": "linuxPathToWindows",
+                "displayName": "WSL to Windows Path",
+                "modelDescription": "Convert a Linux/WSL path to a Windows path. The presence of this tool means the workspace is inside WSL. Use this when other tools need a Windows-formatted path (e.g. a PDF reader, file system tool, or other tool that doesn't understand Linux paths).",
+                "userDescription": "Convert a Linux/WSL path to a Windows path",
+                "canBeReferencedInPrompt": true,
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "The Linux/WSL path to convert (e.g. /home/user/file.pdf or /mnt/c/Users/file.txt)"
+                        }
+                    },
+                    "required": [
+                        "path"
+                    ]
+                }
+            },
+            {
+                "name": "windows_path_to_linux",
+                "when": "remoteName == 'wsl'",
+                "tags": [
+                    "path",
+                    "wsl",
+                    "convert"
+                ],
+                "toolReferenceName": "windowsPathToLinux",
+                "displayName": "Windows to WSL Path",
+                "modelDescription": "Convert a Windows path to a Linux/WSL path. The presence of this tool means the workspace is inside WSL. Use this when you have a Windows path and need the Linux/WSL equivalent for use within the workspace.",
+                "userDescription": "Convert a Windows path to a Linux/WSL path",
+                "canBeReferencedInPrompt": true,
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "The Windows path to convert (e.g. C:\\Users\\file.txt or \\\\wsl.localhost\\Ubuntu\\home\\user\\file.pdf)"
+                        }
+                    },
+                    "required": [
+                        "path"
+                    ]
+                }
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "lint": "tsc --noEmit -p ./",
+        "test": "tsc -p ./ && node --test out/pathConverter.test.js",
+        "build:icon": "npx sharp-cli -i icons/icon.svg -o icons/icon.png --density 300 -f png resize 256 256"
+    },
+    "devDependencies": {
+        "@tsconfig/strictest": "^2.0.8",
+        "@types/node": "^25.2.2",
+        "@types/vscode": "^1.100.0",
+        "typescript": "^5.7.0"
+    }
+}
